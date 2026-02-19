@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="robots" content="noindex, nofollow">
+<title>Boost Game</title>
+<style>
+body{
+    margin:0;
+    font-family: Arial, sans-serif;
+    background: radial-gradient(circle at top, #1ecbff, #001a2e);
+    color:white;
+    text-align:center;
+}
+
+/* Header */
+.header{
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:2px;
+    background:pink;
+    box-shadow:0 0 20px #00cfff;
+}
+
+/* Badge */
+.badge{
+    display:inline-block;
+    margin-top:20px;
+    padding:10px 20px;
+    border-radius:30px;
+    background:linear-gradient(45deg,#00cfff,#0077ff);
+    box-shadow:0 0 15px #00cfff;
+    font-weight:bold;
+}
+
+/* Card */
+.card{
+    background:#0b1d2c;
+    margin:30px;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 0 25px #00cfff55;
+    animation:fadeIn 1s ease-in-out;
+}
+
+.card img{
+    width:100%;
+    border-radius:15px;
+}
+
+.btn{
+    margin-top:20px;
+    padding:15px;
+    background:linear-gradient(45deg,#00cfff,#0077ff);
+    border-radius:15px;
+    font-weight:bold;
+    cursor:pointer;
+    box-shadow:0 0 20px #00cfff;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+
+/* Loading */
+.loading{
+    display:none;
+    margin-top:20px;
+}
+
+.bar{
+    width:0%;
+    height:10px;
+    background:#00cfff;
+    border-radius:10px;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="header"> BOOST GAME</div>
+
+<div class="badge">Verified Safe</div>
+
+<div class="card">
+    <img src="https://i.ibb.co.com/tMVPGmY5/IMG-20260219-191348.jpg" alt="Game Banner">
+    <h2>MyVoiceZoo</h2>
+    <p>Terima kasih telah memilih Boost Game 💙</p>
+
+    
+<div class="btn" onclick="startDownload('https://youtu.be/XytNAqb9SSs?si=nKm5AXI3VPKElKK9')">
+Tutorial Install
+</div>
+
+<div class="btn" onclick="startDownload('https://www.mediafire.com/file/g2pyin9ew5gj0fq/NEW_Steam_Tools.exe/file')">
+Steam Tools
+</div>
+
+<div class="btn" onclick="startDownload('https://pixeldrain.com/u/wmU9EySR')">
+⬇ DOWNLOAD GAME FILES
+</div>
+
+<div class="loading" id="loading">
+    <div class="bar" id="bar"></div>
+</div>
+
+</div>
+
+
+    <div class="loading" id="loading">
+        <p>Loading...</p>
+        <div style="background:#222; border-radius:10px;">
+            <div class="bar" id="bar"></div>
+        </div>
+    </div>
+</div>
+
+<script>
+function startDownload(link){
+    let loading = document.getElementById("loading");
+    let bar = document.getElementById("bar");
+
+    loading.style.display="block";
+    let width=0;
+
+    let interval=setInterval(function(){
+        width+=5;
+        bar.style.width=width+"%";
+
+        if(width>=100){
+            clearInterval(interval);
+            window.location.href=link;
+        }
+    },50);
+}
+</script>
+
+</body>
+</html>
